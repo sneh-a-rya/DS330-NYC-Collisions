@@ -56,3 +56,6 @@ src/*.dll
 
 # Large raw datasets
 data/raw/
+
+# macOS system files
+.DS_Store
