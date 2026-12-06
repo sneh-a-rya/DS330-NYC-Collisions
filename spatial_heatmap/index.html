@@ -1,0 +1,133 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <title>NYC Motor Vehicle Collisions</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the size and style of the map -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- D3 for reading the CSV file -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+
+    <!-- Leaflet for creating the map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"></script>
+
+    <!-- Leaflet plugin for creating heatmaps -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  </head>
+
+  <body>
+    <h3>NYC Motor Vehicle Collision Density</h3>
+
+    <!-- Collision filters -->
+    <fieldset id="filters" disabled>
+      <legend>Collision Filters</legend>
+
+      <div class="filter">
+        <label for="year">Year</label>
+        <select id="year">
+          <option value="all">All years</option>
+        </select>
+      </div>
+
+      <div class="filter">
+        <label for="borough">Borough</label>
+        <select id="borough">
+          <option value="all">All boroughs</option>
+          <option value="BRONX">Bronx</option>
+          <option value="BROOKLYN">Brooklyn</option>
+          <option value="MANHATTAN">Manhattan</option>
+          <option value="QUEENS">Queens</option>
+          <option value="STATEN ISLAND">Staten Island</option>
+        </select>
+      </div>
+
+      <div class="filter">
+        <label for="severity">Collision Severity</label>
+        <select id="severity">
+          <option value="all">All collisions</option>
+          <option value="No Injury">No Injury</option>
+          <option value="Injury">Injury</option>
+          <option value="Fatal">Fatal</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+
+      <div class="filter">
+        <label for="weekday">Day of Week</label>
+        <select id="weekday">
+          <option value="all">All days</option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+      </div>
+
+      <div class="filter">
+        <label for="start-hour">Start Hour</label>
+        <select id="start-hour"></select>
+      </div>
+
+      <div class="filter">
+        <label for="end-hour">End Hour</label>
+        <select id="end-hour"></select>
+      </div>
+
+      <button id="reset" type="button">Reset Filters</button>
+    </fieldset>
+
+    <!-- Heatmap intensity controls -->
+    <fieldset id="intensity-controls" disabled>
+      <legend>Heatmap Appearance</legend>
+
+      <div class="intensity-control">
+        <label for="intensity">Color Sensitivity:</label>
+
+        <input type="range" id="intensity"
+               min="-4" max="4" step="0.25" value="0">
+
+        <span id="intensity-value">1.00x</span>
+      </div>
+
+      <div class="intensity-control">
+        <label>
+          <input type="checkbox" id="auto-intensity" checked>
+          Automatically adjust intensity to filtered data
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Display the number of matching collisions -->
+    <p id="status" aria-live="polite">Loading collision data...</p>
+
+    <!-- Geographic heatmap -->
+    <div id="map"></div>
+
+    <!-- Heatmap legend -->
+    <h4>Collision Density Legend</h4>
+
+    <div id="legend"></div>
+
+    <div id="legend-labels">
+      <span>Low density</span>
+      <span>High density</span>
+    </div>
+
+    <p id="scale-note"></p>
+
+    <p class="data-note">
+      Density represents reported collision frequency,
+      not collision risk relative to traffic volume.
+      Data for 2012 and 2026 represent partial years.
+    </p>
+
+    <script src="./interaction.js"></script>
+  </body>
+</html>
